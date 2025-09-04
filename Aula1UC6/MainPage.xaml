@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Aula1UC6.MainPage"
+             Title="Teste">
+
+    <ScrollView>
+        <Grid> <!--Organiza a tela por grades-->
+            <Grid.RowDefinitions>
+                <RowDefinition Height="200"/> <!--RowDefinitions = Definição da linha; Height = Altura-->
+                <RowDefinition Height="*"/> <!--Height="*" diz que a altura será ajustada de acordo com o que eu colocar nessa linha -->
+                <RowDefinition Height="100"/> 
+            </Grid.RowDefinitions>
+
+            <!--StackLayout é um layout que organiza os elementos em linha, um após o outro, na vertical ou na horizontal.-->
+            <StackLayout Grid.Row="0" Orientation="Vertical" HorizontalOptions="Center" VerticalOptions="Center">
+                <!--Esse StackLayout está na primeira linha de um grid e posiciona seus elementos em coluna, bem no centro da tela.-->
+
+                <Image Source="dotnet_bot.png" WidthRequest="150" HorizontalOptions="Center" VerticalOptions="Center"/>
+
+                <!--A linha abaixo cria um texto "Faça o seu cadastro" em negrito e com tamanho 18, exibido na interface do seu aplicativo (Label: É um controle de interface usado para exibir texto na tela. Text="Faça o seu cadastro": Define o texto que será exibido pelo Label. FontAttributes="Bold": Deixa o texto em negrito. FontSize="18": Define o tamanho da fonte do texto como 18 unidades (padrão de pontos).)-->
+                <Label Text="Faça o seu cadastro" FontAttributes="Bold" FontSize="18"/>
+            </StackLayout>
+
+            <StackLayout Grid.Row="1" Orientation="Vertical" HorizontalOptions="Center" VerticalOptions="Center">
+                
+                <StackLayout WidthRequest="320">
+                    <!--Label = escreva-->
+                    <Label Text="Nome Completo"/>
+                    <!--A linha abaixo cria um campo de texto para o usuário digitar o nome completo, mostra a sugestão "Nome completo" e permite que você acesse esse campo pelo nome NomeCompleto no código (Entry: É um controle de entrada de texto, usado para o usuário digitar informações (como um campo de texto). x:Name="NomeCompleto": Dá um nome ao controle, permitindo acessá-lo pelo código C# (por exemplo, para ler ou alterar o texto digitado). Keyboard="Text": Define o tipo de teclado que será exibido ao usuário. Neste caso, será um teclado padrão para texto. Placeholder="Nome completo": Exibe um texto de sugestão dentro do campo, que desaparece quando o usuário começa a digitar.).-->
+                    <Entry x:Name="NomeCompleto" Keyboard="Text" Placeholder="Nome completo" Margin="0,15,0,0"/>
+                </StackLayout>
+
+                <StackLayout WidthRequest="320" Margin="0,20,0,0">
+
+                    <Label Text="Data de Nascimento"/>
+                    <!--DatePicker = permite ao usuário selecionar uma data usando um calendário. Ele exibe a data escolhida no formato definido e pode ser acessado pelo código para obter ou definir o valor.-->
+                    <DatePicker x:Name="DataNascimento" Format="dd/MM/yyyy" Margin="0,15,0,0"/>
+                </StackLayout>
+
+                <StackLayout WidthRequest="320" Margin="0,20,0,0">
+                    <Label Text="Gênero"/>
+                    <!--Picker = lista suspensa usada para o usuário escolher uma opção entre várias pré-definidas.-->
+                    <Picker x:Name="Genero"  Margin="0,15,0,0">
+                        <!--Picker.Items = Uma lista suspensa com valores que o usuário pode selecionar na lista suspensa.-->
+                        <Picker.Items>
+                            <!--x:String = representa uma opção que será exibida para o usuário escolher-->
+                            <x:String>Masculino</x:String>
+                            <x:String>Feminino</x:String>
+                            <x:String>Preferio não declarar</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </StackLayout>
+                
+            </StackLayout>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
